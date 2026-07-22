@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary Mohona! ❤️</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Great+Vibes&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* BLACK & GLOSSY NEON PURPLE THEME CSS */
+        :root {
+            --primary-color: #a29bfe;
+            --primary-glow: #6c5ce7;
+            --secondary-color: #81ecec;
+            --bg-color: #0b0914; 
+            --card-bg: #130f26; 
+            --text-color: #ffffff;
+            --text-sub: #b2bec3;
+            --glossy-border: 1px solid rgba(162, 155, 254, 0.4);
+            --glossy-shadow: 0 0 20px rgba(108, 92, 231, 0.35), inset 0 0 15px rgba(162, 155, 254, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- PRELOADER STYLES --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #05040a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+
+        .heart-loader-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: #a29bfe;
+            font-size: 15px;
+            opacity: 0;
+            transform: scale(0);
+            animation: particleForm 2.2s forwards ease-out;
+            filter: drop-shadow(0 0 8px #6c5ce7);
+        }
+
+        @keyframes particleForm {
+            0% { opacity: 0; transform: translate(0, 0) scale(0); }
+            60% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1.3); }
+            100% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+        }
+
+        .pulse-heart-glow {
+            animation: heartPulse 1.2s infinite alternate ease-in-out;
+        }
+
+        @keyframes heartPulse {
+            from { transform: scale(1); filter: drop-shadow(0 0 12px #6c5ce7); }
+            to { transform: scale(1.1); filter: drop-shadow(0 0 30px #a29bfe); }
+        }
+
+        /* --- AESTHETIC 3D GLASS ENVELOPE STYLES --- */
+        .envelope-wrapper {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1.2s ease-in-out;
+            perspective: 1000px;
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(30, 27, 56, 0.9), rgba(19, 15, 38, 0.95));
+            border-radius: 16px;
+            border: 1px solid rgba(162, 155, 254, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 30px rgba(108, 92, 231, 0.4);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 115px solid rgba(108, 92, 231, 0.85);
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+        }
+
+        .envelope-box.open .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .pocket-side {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(108, 92, 231, 0.25), rgba(19, 15, 38, 0.8));
+            border-radius: 0 0 16px 16px;
+            z-index: 3;
+            pointer-events: none;
+            border-top: 1px solid rgba(162, 155, 254, 0.2);
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff7675, #d63031);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            font-size: 1.4rem;
+            box-shadow: 0 0 15px rgba(255, 118, 117, 0.8);
+            z-index: 5;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .envelope-box.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .letter-paper {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 170px;
+            background: linear-gradient(145deg, #ffffff, #f1f2f6);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.8s ease;
+            z-index: 2;
+            opacity: 0.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(162, 155, 254, 0.3);
+        }
+
+        .letter-paper h4 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.2rem;
+            color: #6c5ce7;
+            margin-bottom: 5px;
+            text-shadow: none;
+        }
+
+        .letter-paper p {
+            color: #2d3436;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-shadow: none;
+        }
+
+        .envelope-box.open .letter-paper {
+            transform: translate(-50%, -100px) scale(1.1);
+            opacity: 1;
+            z-index: 6;
+            box-shadow: 0 0 30px rgba(162, 155, 254, 0.8);
+        }
+
+        .btn-open-envelope {
+            margin-top: 40px;
+            background: linear-gradient(45deg, var(--primary-glow), #a29bfe);
+            color: #ffffff;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(108, 92, 231, 0.7);
+            animation: pulseBtn 1.8s infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); }
+            50% { transform: scale(1.06); box-shadow: 0 0 30px rgba(162, 155, 254, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(108, 92, 231, 0.5); }
+        }
+
+        /* --- BACKGROUND FLOATING HEARTS --- */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #a29bfe;
+            filter: drop-shadow(0 0 8px rgba(108, 92, 231, 0.8));
+            opacity: 0.95;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.2); opacity: 1; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.2rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(162, 155, 254, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+
+        /* Countdown Section */
+        .countdown-container {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            margin: 2rem 0;
+            border: var(--glossy-border);
+            box-shadow: var(--glossy-shadow);
+        }
+
+        .countdown-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(162, 155, 254, 0.4);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(162, 155, 254, 0.3);
+            padding: 1.2rem 1rem;
+            border-radius: 15px;
+            min-width: 95px;
+            box-shadow: inset 0 0 10px rgba(108, 92, 231, 0.2);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--primary-glow);
+            line-height: 1;
+        }
+
+        .time-box label {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            font-weight: 600;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Love Letter Card */
+        .letter-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            line-height: 1.9;
+            border: var(--glossy-border);
+            box-shadow: var(--glossy-shadow);
+            text-align: center;
+        }
+
+        .letter-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-shadow: 0 0 10px rgba(162, 155, 254, 0.4);
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            color: #dcdde1;
+            text-align: justify;
+        }
+
+        /* --- CAKE SECTION & ANIMATIONS --- */
+        .cake-section {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem 1.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            border: var(--glossy-border);
+            box-shadow: var(--glossy-shadow);
+            position: relative;
+        }
+
+        .cake-container {
+            position: relative;
+            width: 250px;
+            height: 220px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .cake-bottom {
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(to right, #6c5ce7, #a29bfe, #6c5ce7);
+            border-radius: 12px 12px 6px 6px;
+            position: relative;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            transition: all 0.8s ease;
+        }
+
+        .cake-top {
+            width: 150px;
+            height: 60px;
+            background: linear-gradient(to right, #fd79a8, #ff7675, #fd79a8);
+            border-radius: 12px 12px 0 0;
+            position: relative;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            transition: all 0.8s ease;
+        }
+
+        .cake-top::after, .cake-bottom::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px 10px 15px 15px;
+        }
+
+        .single-candle-wrapper {
+            position: absolute;
+            top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .flame {
+            width: 14px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #fffa65, #ff7675, transparent);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.6s infinite alternate;
+            box-shadow: 0 0 20px #fffa65;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform-origin: bottom;
+            margin-bottom: -2px;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+            100% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+        }
+
+        .candle-stick {
+            width: 10px;
+            height: 35px;
+            background: linear-gradient(to right, #ffeaa7, #fdcb6e, #ffeaa7);
+            border-radius: 3px;
+            box-shadow: 0 0 8px rgba(253, 203, 110, 0.5);
+        }
+
+        .cake-container.blown .flame {
+            opacity: 0 !important;
+            transform: scale(0) !important;
+            box-shadow: none !important;
+            display: none;
+        }
+
+        .cake-container.cut .cake-top {
+            transform: translate(-20px, -10px) rotate(-5deg);
+        }
+        .cake-container.cut .cake-bottom {
+            transform: translate(20px, 10px) rotate(5deg);
+        }
+
+        .btn-action {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 206, 201, 0.6);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px rgba(0, 184, 148, 0.9);
+        }
+
+        #blowCandleBtn {
+            background: linear-gradient(45deg, #0984e3, #74b9ff);
+            box-shadow: 0 0 25px rgba(9, 132, 227, 0.6);
+        }
+
+        /* --- SILVER SCRATCH CARD PHOTO GALLERY --- */
+        .gallery-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 3rem 0 1.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(162, 155, 254, 0.4);
+        }
+
+        .gallery-single {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            border: var(--glossy-border);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--glossy-shadow);
+        }
+
+        .scratch-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            cursor: crosshair;
+            user-select: none;
+        }
+
+        .scratch-container img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            z-index: 5;
+        }
+
+        .scratch-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #2d3436;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            pointer-events: none;
+            z-index: 6;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: pulseHint 1.5s infinite alternate;
+        }
+
+        @keyframes pulseHint {
+            from { transform: translate(-50%, -50%) scale(1); }
+            to { transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        .photo-card p {
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        /* Locked / Unlockable Surprise Section */
+        .surprise-section {
+            text-align: center;
+            margin: 4rem 0 3rem;
+            background: var(--card-bg);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            border: var(--glossy-border);
+            box-shadow: var(--glossy-shadow);
+        }
+
+        .btn-locked {
+            background: #2d3436;
+            color: #7f8c8d;
+            border: 1px solid #636e72;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: not-allowed;
+            box-shadow: none;
+            transition: all 0.4s ease;
+        }
+
+        .btn-unlocked {
+            background: linear-gradient(45deg, var(--primary-glow), #a29bfe);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(108, 92, 231, 0.8);
+            border: none;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(108, 92, 231, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(162, 155, 254, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(108, 92, 231, 0.6); }
+        }
+
+        .status-note {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #ff7675;
+            font-weight: 600;
+        }
+
+        /* Interactive Animated Message Display */
+        #interactiveContent {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(108, 92, 231, 0.08);
+            border-radius: 15px;
+            border: 1px dashed var(--primary-color);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .animated-message {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            min-height: 60px;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(162, 155, 254, 0.3);
+        }
+
+        .btn-next {
+            background: var(--primary-glow);
+            color: white;
+            border: 1px solid var(--primary-color);
+            padding: 0.7rem 1.8rem;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            display: none;
+            margin: 0 auto;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.5);
+        }
+
+        .btn-next:hover {
+            background: #574b90;
+            box-shadow: 0 0 25px rgba(162, 155, 254, 0.8);
+        }
+
+        .video-box {
+            display: none;
+            margin-top: 2rem;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .video-box video {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 15px;
+            border: var(--glossy-border);
+            box-shadow: 0 0 25px rgba(108, 92, 231, 0.5);
+            outline: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            background-color: #05040a;
+            border-top: 1px solid rgba(162, 155, 254, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .names { font-size: 3.2rem; }
+            header h1 { font-size: 1.7rem; }
+            .timer { gap: 0.8rem; }
+            .time-box { min-width: 75px; padding: 0.8rem 0.4rem; }
+            .time-box span { font-size: 1.8rem; }
+            .letter-card { padding: 1.5rem; }
+            .envelope-box { width: 280px; height: 180px; }
+            .flap-top { border-left-width: 140px; border-right-width: 140px; border-top-width: 100px; }
+            .letter-paper { width: 240px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER INTRO SCREEN WITH AESTHETIC ENVELOPE -->
+    <div id="preloader">
+        <div class="heart-loader-container" id="heartLoader"></div>
+
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope-box" id="envelopeCard" onclick="openEnvelope()">
+                <div class="flap-top"></div>
+                <div class="wax-seal" id="sealIcon"><i class="fa-solid fa-heart"></i></div>
+                <div class="pocket-side"></div>
+                <div class="letter-paper">
+                    <h4>Love Letter</h4>
+                    <p>I love you my cute wife ❤️</p>
+                </div>
+            </div>
+            <button class="btn-open-envelope" id="openBtn" onclick="openEnvelope()">
+                <i class="fa-solid fa-heart-circle-bolt"></i> Click Here
+            </button>
+        </div>
+    </div>
+
+    <!-- BACKGROUND FLOATING HEARTS -->
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="names">Ovi & Mohona</div>
+            <h1>শুভ বিবাহবার্ষিকী, প্রিয়তমা! ❤️</h1>
+            <p>আমাদের ভালোবাসার ৩ বছর উদযাপনের শুভক্ষণে...</p>
+        </header>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-container">
+            <div class="countdown-title" id="countdownTitle"><i class="fa-solid fa-clock-rotate-left"></i> ২৯শে জুলাই রাত ১২:০০ টার বাকি...</div>
+            <div class="timer" id="timerBox">
+                <div class="time-box"><span id="days">00</span><label>দিন</label></div>
+                <div class="time-box"><span id="hours">00</span><label>ঘণ্টা</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>মিনিট</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>সেকেন্ড</label></div>
+            </div>
+        </div>
+
+        <!-- Love Letter Section -->
+        <div class="letter-card">
+            <h2><i class="fa-solid fa-envelope-open-text"></i> আমার মোহনার জন্য...</h2>
+            <div class="letter-content">
+                প্রিয় মোহনা,<br><br>
+                আমার জীবনের সবচেয়ে সুন্দর উপহারটি হলো তোমার ভালোবাসা। 'অভি' আর 'মোহনা' নামের এই গল্পটা প্রতিদিন নতুন করে সুন্দর হয়ে ওঠে শুধু তোমার জন্য। জীবনের প্রতিটি হাসিতে, প্রতিটি অনুভূতির মাঝে তুমিই আমার শান্তির নীড়।<br><br>
+                আজকের এই বিশেষ দিনে সৃষ্টিকর্তার কাছে একটাই প্রার্থনা—আমাদের ভালোবাসার এই বাঁধন যেন আজীবন এমন মিষ্টি এবং অটুট থাকে। শুভ বিবাহবার্ষিকী, আমার অর্ধাঙ্গিনী! 💖
+            </div>
+        </div>
+
+        <!-- Cake Section -->
+        <div class="cake-section" id="cakeSection">
+            <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 1.5rem;">আমাদের ৩ বছরের ভালোবাসার কেক 🎂</h3>
+            <div class="cake-container" id="cakeCard">
+                <div class="single-candle-wrapper">
+                    <div class="flame" id="cakeFlame"></div>
+                    <div class="candle-stick"></div>
+                </div>
+                <div class="cake-top"></div>
+                <div class="cake-bottom"></div>
+            </div>
+            
+            <!-- Step 1: Blow out the candle button -->
+            <button class="btn-action" id="blowCandleBtn" onclick="blowCandle()" style="display: none;">
+                <i class="fa-solid fa-wind"></i> Click Here 💨
+            </button>
+
+            <!-- Step 2: Cut the cake button -->
+            <button class="btn-action" id="cutCakeBtn" onclick="cutCake()" style="display: none;">
+                <i class="fa-solid fa-utensils"></i> Cut It 🔪
+            </button>
+
+            <p class="status-note" id="cakeLockNote" style="margin-top: 15px; color: #ff7675; font-weight: 600;">🔒 ২৯শে জুলাই রাত ১২:০০ টা বাজার সাথে সাথে কেক কাটার অপশন চালু হবে!</p>
+        </div>
+
+        <!-- Photo Gallery - Single Silver Scratch Photo -->
+        <h3 class="gallery-title"><i class="fa-solid fa-camera-retro"></i> আমাদের মধুর কিছু স্মৃতি</h3>
+        <div class="gallery-single">
+            <div class="photo-card">
+                <div class="scratch-container" id="scratchContainer">
+                    <div class="scratch-hint" id="scratchHint">✨ এখানে ঘষুন (Scratch)</div>
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80" alt="Memory">
+                    <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+                </div>
+                <p>সবচেয়ে সুন্দর মুহূর্তসমূহ 💕</p>
+            </div>
+        </div>
+
+        <!-- Locked / Unlockable Surprise Section -->
+        <div class="surprise-section">
+            <button id="surpriseBtn" class="btn-locked" disabled onclick="startSurpriseSequence()">
+                <i class="fa-solid fa-lock" id="lockIcon"></i> বিশেষ সারপ্রাইজ (২৯ জুলাই রাত ১২ টায় উন্মুক্ত হবে)
+            </button>
+            <p class="status-note" id="statusNote">🔒 ২৯শে জুলাই রাত ১২:০০ টা বাজার সাথে সাথে বাটনটি আনলক হবে!</p>
+
+            <div id="interactiveContent">
+                <div class="animated-message" id="messageText"></div>
+                <button class="btn-next" id="nextBtn" onclick="nextMessage()">পরের বার্তাটি দেখো ❤️</button>
+                
+                <div class="video-box" id="videoBox">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem; text-shadow: 0 0 10px rgba(162, 155, 254, 0.5);">আমাদের স্পেশাল ভিডিও 🎥</h3>
+                    <video controls id="anniversaryVideo">
+                        <source src="video.mp4" type="video/mp4">
+                        আপনার ব্রাউজারটি ভিডিও প্লেয়ার সাপোর্ট করছে না।
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Crafted with ❤️ by Ovi for Mohona
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. INTRO PRELOADER ANIMATION
+        function generateHeartShapeParticles() {
+            const container = document.getElementById('heartLoader');
+            const totalParticles = 40;
+
+            for (let i = 0; i < totalParticles; i++) {
+                const t = (i / totalParticles) * 2 * Math.PI;
+                const x = 16 * Math.sin(t) ** 3;
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+                const particle = document.createElement('i');
+                particle.className = 'fa-solid fa-heart heart-particle';
+                particle.style.setProperty('--tx', `${x * 6.5}px`);
+                particle.style.setProperty('--ty', `${y * 6.5}px`);
+                particle.style.animationDelay = `${(i / totalParticles) * 1.8}s`;
+
+                container.appendChild(particle);
+            }
+
+            setTimeout(() => {
+                container.classList.add('pulse-heart-glow');
+            }, 2000);
+        }
+
+        generateHeartShapeParticles();
+
+        setTimeout(() => {
+            const heartLoader = document.getElementById('heartLoader');
+            heartLoader.style.opacity = '0';
+            setTimeout(() => {
+                heartLoader.style.display = 'none';
+                document.getElementById('envelopeWrapper').style.display = 'flex';
+            }, 500);
+        }, 3600);
+
+        let isOpen = false;
+        function openEnvelope() {
+            if (isOpen) return;
+            isOpen = true;
+
+            const envelopeCard = document.getElementById('envelopeCard');
+            const openBtn = document.getElementById('openBtn');
+
+            envelopeCard.classList.add('open');
+            openBtn.style.opacity = '0';
+            openBtn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 3500);
+        }
+
+        // 2. SILVER SCRATCH CARD EFFECT LOGIC
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        const scratchHint = document.getElementById('scratchHint');
+
+        function initScratchCard() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            // Fill with gorgeous Silver Gradient Layer
+            let gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#bdc3c7');
+            gradient.addColorStop(0.5, '#ecf0f1');
+            gradient.addColorStop(1, '#95a5a6');
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Add subtle texture lines on silver coat
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            for(let i=0; i<canvas.width; i+=20) {
+                ctx.fillRect(i, 0, 2, canvas.height);
+            }
+        }
+
+        window.addEventListener('load', initScratchCard);
+        window.addEventListener('resize', initScratchCard);
+
+        let isDrawing = false;
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            let rect = canvas.getBoundingClientRect();
+            let x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+            let y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 28, 0, Math.PI * 2, false);
+            ctx.fill();
+
+            scratchHint.style.opacity = '0';
+        }
+
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+        canvas.addEventListener('mousemove', scratch);
+        window.addEventListener('mouseup', () => { isDrawing = false; });
+
+        canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); e.preventDefault(); });
+        canvas.addEventListener('touchmove', (e) => { scratch(e); e.preventDefault(); });
+        window.addEventListener('touchend', () => { isDrawing = false; });
+
+
+        // 3. CAKE INTERACTIVE FUNCTIONS
+        function blowCandle() {
+            const cakeCard = document.getElementById("cakeCard");
+            const blowBtn = document.getElementById("blowCandleBtn");
+            const cutBtn = document.getElementById("cutCakeBtn");
+            const flame = document.getElementById("cakeFlame");
+
+            flame.style.display = "none";
+            cakeCard.classList.add("blown");
+            
+            blowBtn.style.display = "none";
+            cutBtn.style.display = "inline-flex";
+        }
+
+        let isCakeCut = false;
+        function cutCake() {
+            if (isCakeCut) return;
+            isCakeCut = true;
+
+            const cakeCard = document.getElementById("cakeCard");
+            const btn = document.getElementById("cutCakeBtn");
+
+            cakeCard.classList.add("cut");
+            
+            btn.innerHTML = '<i class="fa-solid fa-heart"></i> হ্যাপি ৩য় বিবাহবার্ষিকী! ❤️';
+            btn.style.background = "linear-gradient(45deg, #fd79a8, #e84393)";
+            btn.style.boxShadow = "0 0 30px rgba(253, 121, 168, 0.8)";
+            btn.style.pointerEvents = "none";
+
+            for (let i = 0; i < 30; i++) {
+                createHeart();
+            }
+        }
+
+        // 4. COUNTDOWN TARGET DATE: 29th July 2026 at 12:00 AM (রাত ১২ টা / ১২:০০ AM)
+        const targetDate = new Date("July 29, 2026 00:00:00").getTime();
+        
+        const surpriseBtn = document.getElementById("surpriseBtn");
+        const lockIcon = document.getElementById("lockIcon");
+        const statusNote = document.getElementById("statusNote");
+        const blowCandleBtn = document.getElementById("blowCandleBtn");
+        const cakeLockNote = document.getElementById("cakeLockNote");
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+            } else {
+                document.getElementById("countdownTitle").innerHTML = "🎉 শুভ বিবাহবার্ষিকী! আজ সেই বিশেষ রাত! 🎉";
+                document.getElementById("timerBox").style.display = "none";
+
+                blowCandleBtn.style.display = "inline-flex";
+                cakeLockNote.style.display = "none";
+
+                surpriseBtn.disabled = false;
+                surpriseBtn.classList.remove("btn-locked");
+                surpriseBtn.classList.add("btn-unlocked");
+                lockIcon.className = "fa-solid fa-gift";
+                surpriseBtn.innerHTML = '<i class="fa-solid fa-gift"></i> সারপ্রাইজটি খুলতে এখানে ক্লিক করো!';
+                statusNote.innerText = "✨ শুভেচ্ছা! তোমার জন্য একটি বিশেষ সারপ্রাইজ অপেক্ষা করছে!";
+                statusNote.style.color = "#55efc4";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 5. ANIMATED MESSAGES SEQUENCE
+        const messages = [
+            "প্রিয় মোহনা, প্রতিটি দিন তোমার সাথে কাটানো মানে ভালোবাসার নতুন এক অধ্যায়...",
+            "তুমি কেবল আমার স্ত্রী নও, আমার জীবনের সবচেয়ে বড় আশীর্বাদ...",
+            "তোমার এক চিলতে হাসি আমার পুরো পৃথিবীর সব ক্লান্তি মুছে দেয়...",
+            "আজকের এই বিশেষ দিনে তোমার জন্য রইলো আমার হৃদয়ের গভীরের একটি ছোট উপহার!"
+        ];
+
+        let msgIndex = 0;
+        let charIndex = 0;
+        const messageTextEl = document.getElementById("messageText");
+        const nextBtn = document.getElementById("nextBtn");
+
+        function startSurpriseSequence() {
+            surpriseBtn.style.display = "none";
+            statusNote.style.display = "none";
+            document.getElementById("interactiveContent").style.display = "block";
+            typeMessage();
+        }
+
+        function typeMessage() {
+            if (charIndex < messages[msgIndex].length) {
+                messageTextEl.innerHTML += messages[msgIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeMessage, 50);
+            } else {
+                if (msgIndex < messages.length - 1) {
+                    nextBtn.style.display = "inline-block";
+                } else {
+                    nextBtn.style.display = "none";
+                    setTimeout(showVideo, 1000);
+                }
+            }
+        }
+
+        function nextMessage() {
+            nextBtn.style.display = "none";
+            messageTextEl.innerHTML = "";
+            charIndex = 0;
+            msgIndex++;
+            typeMessage();
+        }
+
+        function showVideo() {
+            document.getElementById("videoBox").style.display = "block";
+            messageTextEl.innerHTML = "💖 শুভ বিবাহবার্ষিকী, আমার ভালোবাসা! নিচে দেওয়া ভিডিওটি প্লে করো... 🎬";
+        }
+
+        // 6. FLOATING HEARTS BACKGROUND
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "<i class='fa-solid fa-heart'></i>";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2.5 + 3 + "s";
+            heart.style.fontSize = Math.random() * 18 + 12 + "px";
+            
+            document.getElementById("heartContainer").appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 120);
+    </script>
+</body>
+</html>
